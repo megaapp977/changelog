@@ -1,5 +1,18 @@
 title: MEGA Changelog
-description: Novedades y mejoras de MEGA
-theme: minima
 baseurl: /changelog
-lang: es
+url: https://megaapp977.github.io
+languages: [es, pt, en]
+default_lang: es
+permalink: /:categories/:year/:month/:day/:title/
+markdown: kramdown
+exclude: [Gemfile, Gemfile.lock, README.md, vendor, .bundle]
+
+defaults:
+  - scope: { path: "es" }
+    values: { lang: es }
+  - scope: { path: "pt" }
+    values: { lang: pt }
+  - scope: { path: "en" }
+    values: { lang: en }
+  - scope: { path: "", type: posts }
+    values: { layout: post }

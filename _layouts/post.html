@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+<div class="container entries">
+  <article class="entry">
+    <div class="entry-meta">
+      <a class="back" href="{{ '/' | append: page.lang | append: '/' | relative_url }}">← {{ t.back }}</a>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+    </div>
+    <div class="entry-body">
+      {% include tags.html tags=page.tags %}
+      <h1>{{ page.title }}</h1>
+      <div class="prose">{{ content }}</div>
+    </div>
+  </article>
+</div>

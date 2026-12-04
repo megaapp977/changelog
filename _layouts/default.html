@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+{%- assign t = site.data.i18n[page.lang] -%}
+<html lang="{{ t.html_lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ t.title }}</title>
+  <meta name="description" content="{{ page.excerpt | default: t.description | strip_html | strip_newlines | truncate: 160 }}">
+  <meta name="theme-color" content="#29a2a7">
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <link rel="preconnect" href="https://rsms.me/">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {%- for l in site.languages %}
+  <link rel="alternate" hreflang="{{ site.data.i18n[l].html_lang }}" href="{% include translation-url.html lang=l %}">
+  {%- endfor %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ '/' | append: page.lang | append: '/' | relative_url }}">
+        <img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="30" height="30">
+        <span>MEGA</span>
+      </a>
+      <nav class="lang-switch" aria-label="{{ t.language }}">
+        {%- for l in site.languages %}
+        <a href="{% include translation-url.html lang=l %}" hreflang="{{ site.data.i18n[l].html_lang }}" title="{{ site.data.i18n[l].name }}" data-lang="{{ l }}"{% if l == page.lang %} aria-current="page"{% endif %}>{{ l | upcase }}</a>
+        {%- endfor %}
+      </nav>
+    </div>
+  </header>
+  <main>
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="container">© {{ site.time | date: '%Y' }} MEGA</div>
+  </footer>
+  <script>
+    document.querySelectorAll('.lang-switch a').forEach(function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('mega-changelog-lang', a.dataset.lang); } catch (e) {} });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{%- assign tr_url = '/' | append: include.lang | append: '/' -%}
+{%- if page.ref -%}
+  {%- assign tr = site.posts | where: "ref", page.ref | where: "lang", include.lang | first -%}
+  {%- if tr -%}{%- assign tr_url = tr.url -%}{%- endif -%}
+{%- endif -%}
+{{- tr_url | absolute_url -}}

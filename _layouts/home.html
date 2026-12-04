@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign posts = site.posts | where: "lang", page.lang -%}
+<section class="hero">
+  <div class="container">
+    <span class="pill">
+      <img src="{{ '/assets/logo.svg' | relative_url }}" alt="" width="18" height="18">
+      {{ t.badge }}
+    </span>
+    <h1>{{ t.title }}</h1>
+    <p>{{ t.description }}</p>
+  </div>
+</section>
+<div class="container entries">
+  {%- for post in posts %}
+  <article class="entry">
+    <div class="entry-meta">
+      <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date %}</time></a>
+    </div>
+    <div class="entry-body">
+      {% include tags.html tags=post.tags %}
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <div class="prose">{{ post.content }}</div>
+    </div>
+  </article>
+  {%- else %}
+  <p class="empty">{{ t.empty }}</p>
+  {%- endfor %}
+</div>

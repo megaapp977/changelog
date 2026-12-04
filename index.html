@@ -1,0 +1,34 @@
+---
+layout: null
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon-32x32.png' | relative_url }}">
+  {%- for l in site.languages %}
+  <link rel="alternate" hreflang="{{ site.data.i18n[l].html_lang }}" href="{{ '/' | append: l | append: '/' | absolute_url }}">
+  {%- endfor %}
+  <script>
+    (function () {
+      var supported = {{ site.languages | jsonify }};
+      var lang = null;
+      try { lang = localStorage.getItem('mega-changelog-lang'); } catch (e) {}
+      if (supported.indexOf(lang) === -1) {
+        var nav = (navigator.languages || [navigator.language || '']).map(function (l) { return l.slice(0, 2).toLowerCase(); });
+        lang = nav.filter(function (l) { return supported.indexOf(l) !== -1; })[0] || '{{ site.default_lang }}';
+      }
+      location.replace('{{ "/" | relative_url }}' + lang + '/');
+    })();
+  </script>
+</head>
+<body>
+  <noscript>
+    {%- for l in site.languages %}
+    <p><a href="{{ '/' | append: l | append: '/' | relative_url }}">{{ site.data.i18n[l].name }}</a></p>
+    {%- endfor %}
+  </noscript>
+</body>
+</html>

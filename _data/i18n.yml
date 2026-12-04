@@ -1,0 +1,42 @@
+es:
+  name: Español
+  html_lang: es
+  title: Changelog de MEGA
+  description: Publicamos mejoras de MEGA con frecuencia. Aquí encontrarás las nuevas funciones, mejoras y correcciones de cada actualización.
+  badge: Changelog
+  back: Volver al changelog
+  empty: Todavía no hay novedades publicadas.
+  language: Idioma
+  months: [ene, feb, mar, abr, may, jun, jul, ago, sep, oct, nov, dic]
+  tags:
+    new: Nuevo
+    improvement: Mejora
+    fix: Corrección
+pt:
+  name: Português
+  html_lang: pt-BR
+  title: Changelog do MEGA
+  description: Lançamos melhorias no MEGA com frequência. Aqui você encontra os novos recursos, melhorias e correções de cada atualização.
+  badge: Changelog
+  back: Voltar ao changelog
+  empty: Ainda não há novidades publicadas.
+  language: Idioma
+  months: [jan, fev, mar, abr, mai, jun, jul, ago, set, out, nov, dez]
+  tags:
+    new: Novo
+    improvement: Melhoria
+    fix: Correção
+en:
+  name: English
+  html_lang: en
+  title: MEGA Changelog
+  description: We ship improvements to MEGA frequently. Here you will find the new features, improvements and fixes in every update.
+  badge: Changelog
+  back: Back to changelog
+  empty: No updates published yet.
+  language: Language
+  months: [Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec]
+  tags:
+    new: New
+    improvement: Improvement
+    fix: Fix
