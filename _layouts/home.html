@@ -18,6 +18,9 @@ layout: default
   <article class="entry">
     <div class="entry-meta">
       <a href="{{ post.url | relative_url }}"><time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date %}</time></a>
+      {%- if post.version %}
+      <span class="version">{{ post.version }}</span>
+      {%- endif %}
     </div>
     <div class="entry-body">
       {% include tags.html tags=post.tags %}

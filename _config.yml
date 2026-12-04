@@ -5,7 +5,7 @@ languages: [es, pt, en]
 default_lang: es
 permalink: /:categories/:year/:month/:day/:title/
 markdown: kramdown
-exclude: [Gemfile, Gemfile.lock, README.md, vendor, .bundle]
+exclude: [Gemfile, Gemfile.lock, README.md, AGENTS.md, CLAUDE.md, vendor, .bundle]
 
 defaults:
   - scope: { path: "es" }

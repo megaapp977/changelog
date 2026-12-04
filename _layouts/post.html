@@ -7,6 +7,9 @@ layout: default
     <div class="entry-meta">
       <a class="back" href="{{ '/' | append: page.lang | append: '/' | relative_url }}">← {{ t.back }}</a>
       <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+      {%- if page.version %}
+      <span class="version">{{ page.version }}</span>
+      {%- endif %}
     </div>
     <div class="entry-body">
       {% include tags.html tags=page.tags %}

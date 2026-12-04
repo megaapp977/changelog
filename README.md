@@ -4,22 +4,7 @@ Public changelog published with GitHub Pages at https://megaapp977.github.io/cha
 
 ## Add an entry
 
-Create the same entry in each language folder, sharing one `ref` so the language switcher links the translations:
-
-- `es/_posts/YYYY-MM-DD-slug.md`
-- `pt/_posts/YYYY-MM-DD-slug.md`
-- `en/_posts/YYYY-MM-DD-slug.md`
-
-```markdown
----
-title: Entry title
-ref: short-unique-id
-tags: [new]        # new, improvement, fix
----
-Entry body in Markdown. Images go in `assets/` and are referenced as `{{ '/assets/name.png' | relative_url }}`.
-```
-
-Push to `main`; GitHub Pages rebuilds the site in one or two minutes.
+Every MEGA release gets one entry in the three languages, with screenshots. Follow the rules in [AGENTS.md](AGENTS.md) and start from [_templates/release.md](_templates/release.md).
 
 ## Local preview
 
