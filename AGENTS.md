@@ -54,6 +54,7 @@ Front matter:
 - Write for customers: benefits and how to use it, not implementation details.
 - Plain, neutral language in each locale (`es` neutral Spanish, `pt` Brazilian Portuguese, `en` US English). Translate meaning, not word by word.
 - Never mention PR numbers, commit hashes, branch names, internal tool names, upstream Chatwoot, customers or secrets.
+- Use the public product names customers see, never internal code names: the AI assistant module is **Major** (internally Captain), so write "Major" for its assistants, scenarios and settings.
 - Security fixes are described generically ("improved access control for inbox settings"), without explaining how to exploit them.
 - Do not announce anything that is not in a published release.
 
