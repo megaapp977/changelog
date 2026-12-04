@@ -42,10 +42,10 @@ Front matter:
 
 ## Screenshots
 
-- Every highlight section has at least one screenshot (PNG) or a short GIF of the real running app. Never mockups or generated images.
+- Every highlight section has at least one capture of the real running app: a GIF when the highlight is a flow of several steps, a PNG when one still view explains it. Never mockups or generated images.
 - Capture with demo data only: no real customer names, phone numbers, emails, tokens or internal URLs.
-- Desktop at 1440 px wide, light mode, cropped to the relevant area. Keep each file under 500 KB.
-- Save them in `assets/releases/vX.Y.Z/` with descriptive names (`voice-engine-ivr.png`). The three languages share the same files; add `name.pt.png` / `name.en.png` only when the UI text in the image must match the language.
+- Desktop at 1440 px wide, light mode, cropped to the relevant area. PNG under 500 KB; GIF about 10 to 15 seconds, 12 fps, at most 960 px wide and under 2 MB.
+- Save them in `assets/releases/vX.Y.Z/` with descriptive names (`voice-engine-ivr.png`). Capture once, with the app in Spanish, and share the same files in the three languages: only the entry text is translated.
 - Reference them with alt text in the entry language:
   `![Alt text]({{ '/assets/releases/vX.Y.Z/name.png' | relative_url }})`
 
