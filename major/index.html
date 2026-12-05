@@ -809,10 +809,141 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
 </section>
 
 <section id="autoresolucion" data-group="Major en acción">
-  <h2>Resolución automática y Copiloto</h2>
+  <h2>Resolución automática</h2>
   <p>Cada 5 minutos MEGA revisa las conversaciones pendientes inactivas más tiempo que “Revisar después de” y aplica el modo elegido en Ajustes del sistema. Con “Dejar que Major la revise”, un modelo lee la conversación y decide resolverla o transferirla.</p>
-  <h3 id="copiloto">Copiloto para el equipo</h3>
-  <p>Dentro de cada conversación, el equipo tiene el Copiloto: sugiere una respuesta usando las FAQs y herramientas del asistente, resume, reescribe con otro tono, propone etiquetas y prioridad, y responde preguntas sobre la conversación. Guarda sus chats y consume AI Actions como cualquier función de Major.</p>
+  <p>Para el equipo, Major también trabaja como <b>Copilot</b>: resume, sugiere respuestas, revisa conversaciones y propone cambios. Tiene su propia parte en esta guía: <a href="#copilot">Qué es Copilot</a>.</p>
+</section>
+
+<section id="copilot" data-group="Copilot">
+  <p class="group">Copilot · Major para tu equipo</p>
+  <h2>Qué es Copilot</h2>
+  <p>Copilot es la IA del equipo dentro de MEGA. Los clientes nunca lo ven. Lee tus conversaciones, contactos e informes para responder preguntas, redacta respuestas, revisa muchas conversaciones a la vez y propone cambios que solo se hacen cuando un agente los aprueba.</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-panel.webp" alt="Panel de Copilot abierto al lado de una conversación" loading="lazy"></button><figcaption><b>En una conversación.</b> “Comienza con Copilot” y las preguntas sugeridas para la conversación abierta.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-page.webp" alt="Copilot en página completa" loading="lazy"></button><figcaption><b>Página completa.</b> El mismo chat con más espacio, para informes y revisiones largas.</figcaption></figure>
+  </div>
+  <h3 id="copilot-donde">Dónde se abre</h3>
+  <ul>
+    <li><b>En una conversación:</b> la pestaña Copilot de la barra derecha. Ya sabe qué conversación tienes abierta.</li>
+    <li><b>En el editor de respuesta:</b> el botón violeta ✦ junto al editor. Lo vemos en <a href="#copilot-editor">Copilot en el editor</a>.</li>
+    <li><b>Botón flotante:</b> en otras pantallas del panel aparece abajo a la derecha.</li>
+    <li><b>Página completa:</b> con <b>Expandir</b> el panel ocupa toda la pantalla y con <b>Reducir</b> vuelve al costado.</li>
+    <li><b>Inicio de conversaciones:</b> si un administrador lo activa, cuando no hay ninguna conversación abierta aparece la barra “Selecciona una conversación o pregúntale a Copilot” con preguntas sugeridas.</li>
+  </ul>
+  <p>Cada agente tiene sus propios chats: <b>Nuevo chat</b> empieza otro y <b>Chats anteriores</b> retoma uno. Mientras trabaja puedes usar <b>Detener Copilot</b>. Las preguntas sugeridas cambian según tu rol y la pantalla en la que estás.</p>
+  <h3 id="copilot-pedir">Qué le puedes pedir</h3>
+  <p>Escríbele como a un compañero que conoce toda la cuenta. Estos pedidos salen de las preguntas sugeridas del panel:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Pedido</th><th>Qué hace Copilot</th></tr></thead>
+    <tbody><tr><td>“Resume esta conversación”</td><td>Lee la conversación abierta y te da los puntos clave.</td></tr><tr><td>“Sugerir una respuesta”</td><td>Redacta la respuesta para el cliente con las FAQs y herramientas del asistente. Con <b>Usar esto</b> la pasa al editor.</td></tr><tr><td>“¿Por qué nos contactó este cliente antes?”</td><td>Busca el contacto y lee sus conversaciones anteriores.</td></tr><tr><td>“¿Cuántas conversaciones recibimos en cada uno de los últimos seis meses?”</td><td>Consulta los informes y responde con una tabla o un gráfico.</td></tr><tr><td>“¿Qué agentes recibieron calificaciones bajas este mes y qué salió mal?”</td><td>Cruza las encuestas de satisfacción con las conversaciones y resume los motivos.</td></tr><tr><td>“Agrega etiquetas a las conversaciones resueltas esta semana que no tienen ninguna”</td><td>Selecciona esas conversaciones, propone las etiquetas y espera tu aprobación.</td></tr></tbody></table></div>
+  <h3 id="copilot-como">Cómo arma la respuesta</h3>
+  <p>Copilot trabaja en pasos: elige una herramienta, lee lo que devuelve y decide el siguiente paso. Con <b>Mostrar pasos</b> ves qué consultó. Sus herramientas de lectura:</p>
+  <ul>
+    <li><b>Conversaciones, mensajes y contactos:</b> buscar, leer y filtrar, también por campañas, macros, reglas de automatización, SLA, encuestas de satisfacción y eventos de informes.</li>
+    <li><b>Informes:</b> los mismos números que ves en la sección Informes.</li>
+    <li><b>Conocimiento:</b> las FAQs aprobadas del asistente y los artículos del centro de ayuda.</li>
+    <li><b>Directorio de la cuenta:</b> agentes, bandejas, equipos, etiquetas y campañas.</li>
+    <li><b>Linear:</b> busca issues si la integración está conectada.</li>
+  </ul>
+  <p>Solo ve lo que tu rol te deja ver. Antes de mostrar números y enlaces los comprueba contra lo que leyó: no los inventa. Usa hasta 20 llamadas al modelo por pedido; en la última tiene que responder con lo que ya encontró.</p>
+  <h3 id="copilot-asistente">Qué asistente usa</h3>
+  <p>Copilot responde con las FAQs y pautas de uno de tus asistentes de Major. Lo elige en este orden:</p>
+  <ol class="steps">
+    <li><b>El del chat</b><span>Un chat anterior sigue con el asistente con el que empezó.</span></li>
+    <li><b>El que eligió el agente</b><span>Con <b>Seleccionar asistente</b> en el panel.</span></li>
+    <li><b>El de la bandeja</b><span>El asistente conectado a la bandeja de la conversación abierta.</span></li>
+    <li><b>El de Ajustes</b><span>El <b>Asistente por defecto</b> de Ajustes → Copilot.</span></li>
+    <li><b>El primero de la cuenta</b><span>Si nada de lo anterior aplica.</span></li>
+  </ol>
+</section>
+
+<section id="copilot-editor" data-group="Copilot">
+  <h2>Copilot en el editor</h2>
+  <p>El botón violeta ✦ del editor de respuesta abre el menú de Copilot. Las opciones dependen de lo que hay escrito:</p>
+  <figure><button data-z><img src="img/copilot-editor-menu.webp" alt="Menú de Copilot abierto en el editor de respuesta" loading="lazy"></button><figcaption><b>Editor vacío.</b> Sugerir respuesta, Resumir y Preguntar a Copilot.</figcaption></figure>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Opción</th><th>Cuándo aparece</th><th>Qué hace</th></tr></thead>
+    <tbody><tr><td><b>Sugerir respuesta</b></td><td>En modo Responder</td><td>Escribe una respuesta para el cliente en el editor.</td></tr><tr><td><b>Resumir</b></td><td>Siempre, dentro de una conversación</td><td>Resume la conversación.</td></tr><tr><td><b>Preguntar a Copilot</b></td><td>Siempre</td><td>Abre el panel de Copilot con tu pregunta.</td></tr><tr><td><b>Mejorar respuesta</b></td><td>Con texto escrito, en modo Responder</td><td>Reescribe tu borrador con más claridad.</td></tr><tr><td><b>Mejorar selección</b></td><td>Con texto seleccionado</td><td>Reescribe solo la parte marcada.</td></tr><tr><td><b>Cambiar tono</b></td><td>Con texto escrito</td><td>Profesional, Casual, Directo, Seguro o Amigable.</td></tr><tr><td><b>Corregir ortografía y gramática</b></td><td>Con texto escrito</td><td>Corrige sin cambiar el sentido.</td></tr></tbody></table></div>
+  <h3 id="copilot-sugerencias">Respuestas sugeridas</h3>
+  <p>Hay dos formas de pedir una respuesta para el cliente: <b>Sugerir respuesta</b> en el menú del editor, o <b>Sugerir una respuesta</b> en el panel de Copilot. La del panel trabaja como Major:</p>
+  <ul>
+    <li>Usa las FAQs aprobadas, las pautas y las herramientas del asistente, así que puede consultar tu sistema antes de responder.</li>
+    <li>Responde al último mensaje público del cliente. Si el último mensaje es del equipo, no sugiere nada.</li>
+    <li><b>Usar esto</b> copia la respuesta al editor. Nunca se envía sola: la revisas, la ajustas y la mandas tú.</li>
+  </ul>
+  <div class="call tip"><b>Cuándo te sirve</b><p>En las conversaciones que Major transfirió al equipo: la sugerencia ya trae el dato que el asistente sabe buscar, y el agente solo agrega lo que Major no podía hacer.</p></div>
+</section>
+
+<section id="copilot-revisiones" data-group="Copilot">
+  <h2>Revisar muchas conversaciones a la vez</h2>
+  <p>Para preguntas sobre muchas conversaciones, Copilot no lee una por una en el chat: arma una selección y la revisa en segundo plano. El panel muestra “Revisando conversaciones” y cuántas coinciden.</p>
+  <ol class="flow"><li><b>Selecciona</b><span>Filtra los registros que pediste, hasta 5.000 por selección.</span></li><li><b>Filtra</b><span>Si Super Admin configuró un modelo de filtrado, una pregunta de sí o no descarta antes las que claramente no aplican.</span></li><li><b>Revisa</b><span>Lee cada conversación con tu pregunta, hasta 300 por pedido, y guarda lo que encontró en cada una.</span></li><li><b>Responde</b><span>Te da el resumen. Las preguntas siguientes se responden con lo ya guardado, sin volver a leer todo.</span></li></ol>
+  <ul>
+    <li>Si quedan conversaciones sin revisar, pídele que siga y revisa las 300 siguientes con el mismo criterio.</li>
+    <li>Las conversaciones de más de 20 mensajes no pasan por el filtrado: las lee directamente el modelo de revisión.</li>
+    <li>Puedes cerrar el panel mientras revisa: el resultado queda en el chat.</li>
+  </ul>
+  <h3 id="copilot-ejemplo">Un ejemplo de punta a punta</h3>
+  <div class="convo">
+    <div class="convo-head"><span>Chat con Copilot</span><span>Qué está haciendo Copilot</span></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucía · supervisora</small>Revisa las conversaciones resueltas de la última semana y dime cuáles terminaron con el cliente molesto por demoras en el envío.</div></div>
+      <div class="why"><b>Arma la selección.</b> Filtra las conversaciones resueltas de los últimos 7 días: 214. Si hay modelo de filtrado, descarta primero las que no hablan de envíos.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Revisé 214 conversaciones: 9 coinciden. En 6 el pedido iba a Rosario y tardó más de 5 días. ¿Quieres que les agregue la etiqueta <i>envio-demorado</i>?</div></div>
+      <div class="why"><b>Revisa en segundo plano.</b> Lee cada conversación con la pregunta de Lucía y guarda lo que encontró. El resumen sale de esos hallazgos.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucía · supervisora</small>Sí, y deja una nota privada para que Pablo los llame.</div></div>
+      <div class="why"><b>Propone, no ejecuta.</b> Prepara dos cambios sobre las mismas 9 conversaciones y le muestra cada uno en una tarjeta.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Agregar <i>envio-demorado</i> a 9 conversaciones · Agregar esta nota privada a 9 conversaciones: “Pablo: llamar al cliente por la demora del envío”.<br><small>Aprobar · Rechazar · Vence en 5:00</small></div></div>
+      <div class="why"><b>Espera la aprobación.</b> Cada tarjeta dice qué va a hacer y en cuántas conversaciones. Si nadie la aprueba en 5 minutos, vence y no se hace nada.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucía · supervisora</small>Aprueba las dos tarjetas.</div></div>
+      <div class="why"><b>Ejecuta con los permisos de Lucía.</b> Solo hace lo que el rol de Lucía permite y en las conversaciones que ella puede ver.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Listo: etiqueta agregada y nota dejada en las 9 conversaciones.</div></div>
+      <div class="why"><b>Cobra lo que usó.</b> Un turno por cada pedido de Lucía y una AI Action por cada conversación revisada que dejó un hallazgo.</div></div>
+  </div>
+  <h3 id="copilot-acciones">Acciones con aprobación</h3>
+  <p>Copilot puede hacer estos cambios, siempre en una tarjeta que un agente aprueba o rechaza:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Sobre</th><th>Acciones</th></tr></thead>
+    <tbody><tr><td>Conversaciones</td><td>Agregar etiquetas · asignar o quitar agente · asignar o quitar equipo · cambiar estado (reabrir, resolver, pendiente, posponer) · prioridad · nota privada · enviar respuesta · atributos personalizados · participantes · aplicar SLA · silenciar · reactivar</td></tr><tr><td>Contactos</td><td>Agregar etiquetas · atributos · bloquear · desbloquear · nota del contacto</td></tr></tbody></table></div>
+  <ul>
+    <li>La tarjeta muestra la acción, a cuántos registros aplica y los primeros de la lista. Vence a los 5 minutos.</li>
+    <li>Solo puede hacer lo que el rol del agente que aprueba permite.</li>
+    <li>Si la revisión no terminó, la tarjeta avisa cuántas conversaciones se revisaron y el cambio aplica solo a esas.</li>
+  </ul>
+  <div class="call warn"><b>Enviar una respuesta no se puede deshacer</b><p>La tarjeta de enviar respuesta lo advierte y muestra el texto completo antes de aprobar. Revisa el mensaje y a cuántas conversaciones va.</p></div>
+</section>
+
+<section id="copilot-ajustes" data-group="Copilot">
+  <h2>Ajustes, cobro y límites</h2>
+  <p>Los administradores lo configuran en <b>Ajustes → Copilot</b>, con dos pestañas:</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-settings-general.webp" alt="Ajustes de Copilot, pestaña General" loading="lazy"></button><figcaption><b>General.</b> La barra del inicio de conversaciones y el asistente por defecto.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-settings-tools.webp" alt="Ajustes de Copilot, pestaña Herramientas" loading="lazy"></button><figcaption><b>Herramientas.</b> Las incluidas y, próximamente, las tuyas.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Mostrar Copilot en la pantalla de inicio de conversaciones:</b> viene apagado. Los agentes siempre pueden abrir Copilot desde su botón.</li>
+    <li><b>Asistente por defecto:</b> el que usan los chats nuevos cuando ni el agente ni la bandeja definen otro. La tabla muestra cuántas FAQs aprobadas tiene cada uno.</li>
+    <li><b>Herramientas incluidas:</b> conversaciones, contactos e informes; artículos del centro de ayuda; y las FAQs del asistente. Cada agente ve solo lo que su rol le permite.</li>
+    <li><b>Agregar más:</b> herramientas del catálogo, un servidor MCP o una herramienta propia. Están marcadas como Próximamente.</li>
+    <li>El modelo lo define Super Admin en <a href="#recursos-clientes">Funciones para clientes</a> (Flujos de trabajo de Copilot) y el del filtrado en <a href="#recursos-internos">Funciones internas</a>.</li>
+  </ul>
+  <h3 id="copilot-no-hace">Qué no hace</h3>
+  <ul>
+    <li>No responde dudas de cómo usar la plataforma desde la documentación: para eso está Mega Assistant.</li>
+    <li>No ve el plan, la facturación ni los ajustes de la cuenta.</li>
+    <li>No cambia nada fuera de las acciones de la tabla, y ninguna sin aprobación.</li>
+    <li>No inventa números ni enlaces: si no los encontró, lo dice.</li>
+    <li>No habla con los clientes. Lo que escribe para ellos pasa siempre por un agente.</li>
+  </ul>
+  <h3 id="copilot-cobro">Cómo se cobra</h3>
+  <p>Copilot descuenta AI Actions como el resto de Major, según el modelo y el <a href="#costo-markup">modo de cobro</a>:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Uso</th><th>Se cobra</th></tr></thead>
+    <tbody><tr><td>Cada pedido en el chat</td><td>Una respuesta del modelo de Copilot cuando el turno termina, use los pasos que use.</td></tr><tr><td>Revisión de conversaciones</td><td>Una respuesta del modelo de revisión por cada conversación que dejó un hallazgo.</td></tr><tr><td>Filtrado de una revisión</td><td>Una decisión por conversación filtrada, solo si hay modelo de filtrado.</td></tr><tr><td>Respuesta sugerida del panel</td><td>Una respuesta por sugerencia guardada.</td></tr><tr><td>Opciones del editor</td><td>Una tarea del editor por uso.</td></tr></tbody></table></div>
+  <p>Un pedido detenido antes de terminar no se cobra. Sin AI Actions disponibles, Copilot avisa que la cuenta llegó a su límite.</p>
+  <h3 id="copilot-limites">Límites</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Qué</th><th class="n">Valor</th></tr></thead>
+    <tbody><tr><td>Llamadas al modelo por pedido</td><td class="n">20</td></tr><tr><td>Registros por selección</td><td class="n">5.000</td></tr><tr><td>Conversaciones revisadas por pedido</td><td class="n">300</td></tr><tr><td>Mensajes para pasar por el filtrado</td><td class="n">hasta 20</td></tr><tr><td>Vencimiento de una tarjeta de aprobación</td><td class="n">5 min</td></tr></tbody></table></div>
 </section>
 
 <!-- ========== BUENAS PRÁCTICAS ========== -->
@@ -1017,7 +1148,10 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
       <tr><td>Confirmación de acción de riesgo</td><td class="n">10 min</td></tr>
       <tr><td>Seguimiento programado</td><td class="n">10 min a 7 días</td></tr>
       <tr><td>Resolución por inactividad</td><td class="n">5 min a 24 h</td></tr>
-      <tr><td>Pasos del Copiloto por pedido</td><td class="n">20</td></tr>
+      <tr><td>Llamadas al modelo de Copilot por pedido</td><td class="n">20</td></tr>
+      <tr><td>Registros por selección de Copilot</td><td class="n">5.000</td></tr>
+      <tr><td>Conversaciones revisadas por Copilot por pedido</td><td class="n">300</td></tr>
+      <tr><td>Aprobación de una acción de Copilot</td><td class="n">5 min</td></tr>
     </tbody></table></div>
 </section>
 
@@ -1650,10 +1784,141 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
 </section>
 
 <section id="autoresolucion" data-group="Major em ação">
-  <h2>Resolução automática e Copiloto</h2>
+  <h2>Resolução automática</h2>
   <p>A cada 5 minutos, a MEGA revisa as conversas pendentes inativas há mais tempo que “Revisar após” e aplica o modo escolhido em Configurações do sistema. Com “Deixar o Major revisar”, um modelo lê a conversa e decide resolvê-la ou transferi-la.</p>
-  <h3 id="copiloto">Copiloto para a equipe</h3>
-  <p>Dentro de cada conversa, a equipe tem o Copiloto: ele sugere uma resposta usando as FAQs e ferramentas do assistente, resume, reescreve com outro tom, propõe etiquetas e prioridade e responde a perguntas sobre a conversa. Ele salva seus chats e consome AI Actions como qualquer função do Major.</p>
+  <p>Para a equipe, o Major também trabalha como <b>Copilot</b>: resume, sugere respostas, revisa conversas e propõe mudanças. Ele tem sua própria parte neste guia: <a href="#copilot">O que é o Copilot</a>.</p>
+</section>
+
+<section id="copilot" data-group="Copilot">
+  <p class="group">Copilot · o Major para sua equipe</p>
+  <h2>O que é o Copilot</h2>
+  <p>O Copilot é a IA da equipe dentro do MEGA. Os clientes nunca o veem. Ele lê suas conversas, contatos e relatórios para responder perguntas, redige respostas, revisa muitas conversas de uma vez e propõe mudanças que só acontecem quando um agente as aprova.</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-panel.webp" alt="Painel do Copilot aberto ao lado de uma conversa" loading="lazy"></button><figcaption><b>Em uma conversa.</b> “Comece a usar o Copilot” e as perguntas sugeridas para a conversa aberta.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-page.webp" alt="Copilot em página inteira" loading="lazy"></button><figcaption><b>Página inteira.</b> O mesmo chat com mais espaço, para relatórios e revisões longas.</figcaption></figure>
+  </div>
+  <h3 id="copilot-donde">Onde ele abre</h3>
+  <ul>
+    <li><b>Em uma conversa:</b> a aba Copilot da barra direita. Ele já sabe qual conversa você tem aberta.</li>
+    <li><b>No editor de resposta:</b> o botão violeta ✦ ao lado do editor. Veja em <a href="#copilot-editor">Copilot no editor</a>.</li>
+    <li><b>Botão flutuante:</b> em outras telas do painel aparece no canto inferior direito.</li>
+    <li><b>Página inteira:</b> com <b>Expandir</b> o painel ocupa a tela toda e com <b>Reduzir</b> volta para o lado.</li>
+    <li><b>Início das conversas:</b> se um administrador ativar, quando não há nenhuma conversa aberta aparece a barra “Selecione uma conversa ou pergunte ao Copilot” com perguntas sugeridas.</li>
+  </ul>
+  <p>Cada agente tem seus próprios chats: <b>Novo chat</b> começa outro e <b>Chats anteriores</b> retoma um. Enquanto ele trabalha você pode usar <b>Parar Copilot</b>. As perguntas sugeridas mudam conforme sua função e a tela em que você está.</p>
+  <h3 id="copilot-pedir">O que você pode pedir</h3>
+  <p>Escreva como para um colega que conhece a conta inteira. Estes pedidos vêm das perguntas sugeridas do painel:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Pedido</th><th>O que o Copilot faz</th></tr></thead>
+    <tbody><tr><td>“Resumir esta conversa”</td><td>Lê a conversa aberta e traz os pontos principais.</td></tr><tr><td>“Sugerir uma resposta”</td><td>Redige a resposta para o cliente com as FAQs e ferramentas do assistente. Com <b>Use isto</b> ela vai para o editor.</td></tr><tr><td>“Sobre o que este cliente já entrou em contato antes?”</td><td>Busca o contato e lê as conversas anteriores dele.</td></tr><tr><td>“Quantas conversas recebemos em cada um dos últimos seis meses?”</td><td>Consulta os relatórios e responde com uma tabela ou um gráfico.</td></tr><tr><td>“Quais agentes receberam avaliações baixas este mês e o que deu errado?”</td><td>Cruza as pesquisas de satisfação com as conversas e resume os motivos.</td></tr><tr><td>“Adicione etiquetas às conversas resolvidas nesta semana que não têm nenhuma”</td><td>Seleciona essas conversas, propõe as etiquetas e espera sua aprovação.</td></tr></tbody></table></div>
+  <h3 id="copilot-como">Como ele monta a resposta</h3>
+  <p>O Copilot trabalha em passos: escolhe uma ferramenta, lê o que ela devolve e decide o próximo passo. Com <b>Mostrar passos</b> você vê o que ele consultou. Suas ferramentas de leitura:</p>
+  <ul>
+    <li><b>Conversas, mensagens e contatos:</b> buscar, ler e filtrar, também por campanhas, macros, regras de automação, SLA, pesquisas de satisfação e eventos de relatórios.</li>
+    <li><b>Relatórios:</b> os mesmos números que você vê na seção Relatórios.</li>
+    <li><b>Conhecimento:</b> as FAQs aprovadas do assistente e os artigos da central de ajuda.</li>
+    <li><b>Diretório da conta:</b> agentes, caixas de entrada, times, etiquetas e campanhas.</li>
+    <li><b>Linear:</b> busca issues se a integração estiver conectada.</li>
+  </ul>
+  <p>Ele só vê o que sua função permite. Antes de mostrar números e links, confere com o que leu: não os inventa. Usa até 20 chamadas ao modelo por pedido; na última precisa responder com o que já encontrou.</p>
+  <h3 id="copilot-asistente">Qual assistente ele usa</h3>
+  <p>O Copilot responde com as FAQs e diretrizes de um dos seus assistentes do Major. Ele escolhe nesta ordem:</p>
+  <ol class="steps">
+    <li><b>O do chat</b><span>Um chat anterior continua com o assistente com que começou.</span></li>
+    <li><b>O que o agente escolheu</b><span>Com <b>Selecione o assistente</b> no painel.</span></li>
+    <li><b>O da caixa de entrada</b><span>O assistente conectado à caixa da conversa aberta.</span></li>
+    <li><b>O das Configurações</b><span>O <b>Assistente padrão</b> de Configurações → Copilot.</span></li>
+    <li><b>O primeiro da conta</b><span>Se nada do anterior se aplicar.</span></li>
+  </ol>
+</section>
+
+<section id="copilot-editor" data-group="Copilot">
+  <h2>Copilot no editor</h2>
+  <p>O botão violeta ✦ do editor de resposta abre o menu do Copilot. As opções dependem do que está escrito:</p>
+  <figure><button data-z><img src="img/copilot-editor-menu.webp" alt="Menu do Copilot aberto no editor de resposta" loading="lazy"></button><figcaption><b>Editor vazio.</b> Sugerir resposta, Resumir e Perguntar ao Copilot.</figcaption></figure>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Opção</th><th>Quando aparece</th><th>O que faz</th></tr></thead>
+    <tbody><tr><td><b>Sugerir resposta</b></td><td>No modo Responder</td><td>Escreve uma resposta para o cliente no editor.</td></tr><tr><td><b>Resumir</b></td><td>Sempre, dentro de uma conversa</td><td>Resume a conversa.</td></tr><tr><td><b>Perguntar ao Copilot</b></td><td>Sempre</td><td>Abre o painel do Copilot com sua pergunta.</td></tr><tr><td><b>Melhorar resposta</b></td><td>Com texto escrito, no modo Responder</td><td>Reescreve seu rascunho com mais clareza.</td></tr><tr><td><b>Melhorar seleção</b></td><td>Com texto selecionado</td><td>Reescreve só a parte marcada.</td></tr><tr><td><b>Mudar tom</b></td><td>Com texto escrito</td><td>Profissional, Casual, Direto, Confiante ou Amigável.</td></tr><tr><td><b>Corrigir ortografia e gramática</b></td><td>Com texto escrito</td><td>Corrige sem mudar o sentido.</td></tr></tbody></table></div>
+  <h3 id="copilot-sugerencias">Respostas sugeridas</h3>
+  <p>Há duas formas de pedir uma resposta para o cliente: <b>Sugerir resposta</b> no menu do editor, ou <b>Sugerir uma resposta</b> no painel do Copilot. A do painel trabalha como o Major:</p>
+  <ul>
+    <li>Usa as FAQs aprovadas, as diretrizes e as ferramentas do assistente, então pode consultar seu sistema antes de responder.</li>
+    <li>Responde à última mensagem pública do cliente. Se a última mensagem for da equipe, não sugere nada.</li>
+    <li><b>Use isto</b> copia a resposta para o editor. Ela nunca é enviada sozinha: você revisa, ajusta e envia.</li>
+  </ul>
+  <div class="call tip"><b>Quando ajuda</b><p>Nas conversas que o Major transferiu para a equipe: a sugestão já traz o dado que o assistente sabe buscar, e o agente só acrescenta o que o Major não podia fazer.</p></div>
+</section>
+
+<section id="copilot-revisiones" data-group="Copilot">
+  <h2>Revisar muitas conversas de uma vez</h2>
+  <p>Para perguntas sobre muitas conversas, o Copilot não lê uma por uma no chat: monta uma seleção e a revisa em segundo plano. O painel mostra “Revisando conversas” e quantas correspondem.</p>
+  <ol class="flow"><li><b>Seleciona</b><span>Filtra os registros que você pediu, até 5.000 por seleção.</span></li><li><b>Filtra</b><span>Se o Super Admin configurou um modelo de filtragem, uma pergunta de sim ou não descarta antes as que claramente não se aplicam.</span></li><li><b>Revisa</b><span>Lê cada conversa com sua pergunta, até 300 por pedido, e guarda o que encontrou em cada uma.</span></li><li><b>Responde</b><span>Traz o resumo. As perguntas seguintes são respondidas com o que já foi guardado, sem ler tudo de novo.</span></li></ol>
+  <ul>
+    <li>Se sobrarem conversas sem revisar, peça para ele continuar e ele revisa as 300 seguintes com o mesmo critério.</li>
+    <li>Conversas com mais de 20 mensagens não passam pela filtragem: o modelo de revisão as lê diretamente.</li>
+    <li>Você pode fechar o painel enquanto ele revisa: o resultado fica no chat.</li>
+  </ul>
+  <h3 id="copilot-ejemplo">Um exemplo de ponta a ponta</h3>
+  <div class="convo">
+    <div class="convo-head"><span>Chat com o Copilot</span><span>O que o Copilot está fazendo</span></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lúcia · supervisora</small>Revise as conversas resolvidas da última semana e me diga quais terminaram com o cliente chateado por atraso na entrega.</div></div>
+      <div class="why"><b>Monta a seleção.</b> Filtra as conversas resolvidas dos últimos 7 dias: 214. Se houver modelo de filtragem, descarta primeiro as que não falam de entrega.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Revisei 214 conversas: 9 correspondem. Em 6 o pedido ia para Campinas e demorou mais de 5 dias. Quer que eu adicione a etiqueta <i>entrega-atrasada</i>?</div></div>
+      <div class="why"><b>Revisa em segundo plano.</b> Lê cada conversa com a pergunta da Lúcia e guarda o que encontrou. O resumo sai desses achados.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lúcia · supervisora</small>Sim, e deixe uma nota privada para o Paulo ligar para eles.</div></div>
+      <div class="why"><b>Propõe, não executa.</b> Prepara duas mudanças nas mesmas 9 conversas e mostra cada uma em um cartão.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Adicionar <i>entrega-atrasada</i> a 9 conversas · Adicionar esta nota privada a 9 conversas: “Paulo: ligar para o cliente sobre o atraso da entrega”.<br><small>Aprovar · Rejeitar · Expira em 5:00</small></div></div>
+      <div class="why"><b>Espera a aprovação.</b> Cada cartão diz o que vai fazer e em quantas conversas. Se ninguém aprovar em 5 minutos, expira e nada acontece.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lúcia · supervisora</small>Aprova os dois cartões.</div></div>
+      <div class="why"><b>Executa com as permissões da Lúcia.</b> Só faz o que a função da Lúcia permite e nas conversas que ela pode ver.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Pronto: etiqueta adicionada e nota deixada nas 9 conversas.</div></div>
+      <div class="why"><b>Cobra o que usou.</b> Um turno por pedido da Lúcia e uma AI Action por conversa revisada que deixou um achado.</div></div>
+  </div>
+  <h3 id="copilot-acciones">Ações com aprovação</h3>
+  <p>O Copilot pode fazer estas mudanças, sempre em um cartão que um agente aprova ou rejeita:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Sobre</th><th>Ações</th></tr></thead>
+    <tbody><tr><td>Conversas</td><td>Adicionar etiquetas · atribuir ou remover agente · atribuir ou remover time · mudar status (reabrir, resolver, pendente, adiar) · prioridade · nota privada · enviar resposta · atributos personalizados · participantes · aplicar SLA · silenciar · reativar</td></tr><tr><td>Contatos</td><td>Adicionar etiquetas · atributos · bloquear · desbloquear · nota do contato</td></tr></tbody></table></div>
+  <ul>
+    <li>O cartão mostra a ação, a quantos registros se aplica e os primeiros da lista. Expira em 5 minutos.</li>
+    <li>Só pode fazer o que a função do agente que aprova permite.</li>
+    <li>Se a revisão não terminou, o cartão avisa quantas conversas foram revisadas e a mudança se aplica só a elas.</li>
+  </ul>
+  <div class="call warn"><b>Enviar uma resposta não pode ser desfeito</b><p>O cartão de enviar resposta avisa isso e mostra o texto completo antes de aprovar. Revise a mensagem e para quantas conversas ela vai.</p></div>
+</section>
+
+<section id="copilot-ajustes" data-group="Copilot">
+  <h2>Configurações, cobrança e limites</h2>
+  <p>Os administradores configuram em <b>Configurações → Copilot</b>, com duas abas:</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-settings-general.webp" alt="Configurações do Copilot, aba Geral" loading="lazy"></button><figcaption><b>Geral.</b> A barra do início das conversas e o assistente padrão.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-settings-tools.webp" alt="Configurações do Copilot, aba Ferramentas" loading="lazy"></button><figcaption><b>Ferramentas.</b> As incluídas e, em breve, as suas.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Mostrar o Copilot na tela inicial de conversas:</b> vem desligado. Os agentes sempre podem abrir o Copilot pelo botão.</li>
+    <li><b>Assistente padrão:</b> o que os chats novos usam quando nem o agente nem a caixa definem outro. A tabela mostra quantas FAQs aprovadas cada um tem.</li>
+    <li><b>Ferramentas incluídas:</b> conversas, contatos e relatórios; artigos da central de ajuda; e as FAQs do assistente. Cada agente vê só o que sua função permite.</li>
+    <li><b>Adicionar mais:</b> ferramentas do catálogo, um servidor MCP ou uma ferramenta própria. Estão marcadas como Em breve.</li>
+    <li>O modelo é definido pelo Super Admin em <a href="#recursos-clientes">Recursos para clientes</a> (Fluxos de trabalho do Copilot) e o da filtragem em <a href="#recursos-internos">Recursos internos</a>.</li>
+  </ul>
+  <h3 id="copilot-no-hace">O que ele não faz</h3>
+  <ul>
+    <li>Não responde dúvidas de como usar a plataforma a partir da documentação: para isso existe o Mega Assistant.</li>
+    <li>Não vê o plano, o faturamento nem as configurações da conta.</li>
+    <li>Não muda nada fora das ações da tabela, e nenhuma sem aprovação.</li>
+    <li>Não inventa números nem links: se não encontrou, ele diz.</li>
+    <li>Não fala com os clientes. O que ele escreve para eles passa sempre por um agente.</li>
+  </ul>
+  <h3 id="copilot-cobro">Como é cobrado</h3>
+  <p>O Copilot desconta AI Actions como o resto do Major, conforme o modelo e o <a href="#costo-markup">modo de cobrança</a>:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Uso</th><th>É cobrado</th></tr></thead>
+    <tbody><tr><td>Cada pedido no chat</td><td>Uma resposta do modelo do Copilot quando o turno termina, use os passos que usar.</td></tr><tr><td>Revisão de conversas</td><td>Uma resposta do modelo de revisão por conversa que deixou um achado.</td></tr><tr><td>Filtragem de uma revisão</td><td>Uma decisão por conversa filtrada, só se houver modelo de filtragem.</td></tr><tr><td>Resposta sugerida do painel</td><td>Uma resposta por sugestão salva.</td></tr><tr><td>Opções do editor</td><td>Uma tarefa do editor por uso.</td></tr></tbody></table></div>
+  <p>Um pedido interrompido antes de terminar não é cobrado. Sem AI Actions disponíveis, o Copilot avisa que a conta chegou ao limite.</p>
+  <h3 id="copilot-limites">Limites</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>O quê</th><th class="n">Valor</th></tr></thead>
+    <tbody><tr><td>Chamadas ao modelo por pedido</td><td class="n">20</td></tr><tr><td>Registros por seleção</td><td class="n">5.000</td></tr><tr><td>Conversas revisadas por pedido</td><td class="n">300</td></tr><tr><td>Mensagens para passar pela filtragem</td><td class="n">até 20</td></tr><tr><td>Expiração de um cartão de aprovação</td><td class="n">5 min</td></tr></tbody></table></div>
 </section>
 
 <!-- ========== BUENAS PRÁCTICAS ========== -->
@@ -1858,7 +2123,10 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
       <tr><td>Confirmação de ação de risco</td><td class="n">10 min</td></tr>
       <tr><td>Acompanhamento programado</td><td class="n">10 min a 7 dias</td></tr>
       <tr><td>Resolução por inatividade</td><td class="n">5 min a 24 h</td></tr>
-      <tr><td>Passos do Copiloto por solicitação</td><td class="n">20</td></tr>
+      <tr><td>Chamadas ao modelo do Copilot por pedido</td><td class="n">20</td></tr>
+      <tr><td>Registros por seleção do Copilot</td><td class="n">5.000</td></tr>
+      <tr><td>Conversas revisadas pelo Copilot por pedido</td><td class="n">300</td></tr>
+      <tr><td>Aprovação de uma ação do Copilot</td><td class="n">5 min</td></tr>
     </tbody></table></div>
 </section>
 
@@ -2486,10 +2754,141 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
 </section>
 
 <section id="autoresolucion" data-group="Major in action">
-  <h2>Automatic resolution and Copilot</h2>
+  <h2>Auto-resolution</h2>
   <p>Every 5 minutes, MEGA checks pending conversations that have been inactive longer than “Review after” and applies the mode chosen in System settings. With “Let Major review it”, a model reads the conversation and decides whether to resolve it or hand it off.</p>
-  <h3 id="copiloto">Copilot for the team</h3>
-  <p>Inside each conversation, the team has Copilot: it suggests a reply using the assistant's FAQs and tools, summarizes, rewrites in a different tone, suggests labels and priority, and answers questions about the conversation. It saves its chats and uses AI Actions like any other Major feature.</p>
+  <p>For your team, Major also works as <b>Copilot</b>: it summarizes, suggests replies, reviews conversations and proposes changes. It has its own part in this guide: <a href="#copilot">What Copilot is</a>.</p>
+</section>
+
+<section id="copilot" data-group="Copilot">
+  <p class="group">Copilot · Major for your team</p>
+  <h2>What Copilot is</h2>
+  <p>Copilot is your team’s AI inside MEGA. Customers never see it. It reads your conversations, contacts and reports to answer questions, drafts replies, reviews many conversations at once and proposes changes that only happen when an agent approves them.</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-panel.webp" alt="Copilot panel open next to a conversation" loading="lazy"></button><figcaption><b>In a conversation.</b> “Get started with Copilot” and the suggested questions for the open conversation.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-page.webp" alt="Copilot on a full page" loading="lazy"></button><figcaption><b>Full page.</b> The same chat with more room, for reports and long reviews.</figcaption></figure>
+  </div>
+  <h3 id="copilot-donde">Where to open it</h3>
+  <ul>
+    <li><b>In a conversation:</b> the Copilot tab in the right-hand bar. It already knows which conversation you have open.</li>
+    <li><b>In the reply editor:</b> the violet ✦ button next to the editor. See <a href="#copilot-editor">Copilot in the editor</a>.</li>
+    <li><b>Floating button:</b> on other dashboard screens it shows at the bottom right.</li>
+    <li><b>Full page:</b> <b>Expand</b> makes the panel fill the screen and <b>Shrink</b> puts it back at the side.</li>
+    <li><b>Conversations home:</b> if an admin turns it on, when no conversation is open you get the “Select a conversation, or ask Copilot” bar with suggested questions.</li>
+  </ul>
+  <p>Each agent has their own chats: <b>New chat</b> starts another and <b>Past chats</b> picks one up again. While it works you can use <b>Stop Copilot</b>. The suggested questions change with your role and the screen you are on.</p>
+  <h3 id="copilot-pedir">What you can ask</h3>
+  <p>Write to it like a teammate who knows the whole account. These requests come from the panel’s suggested questions:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Request</th><th>What Copilot does</th></tr></thead>
+    <tbody><tr><td>“Summarize this conversation”</td><td>Reads the open conversation and gives you the key points.</td></tr><tr><td>“Suggest an answer”</td><td>Drafts the reply to the customer with the assistant’s FAQs and tools. <b>Use this</b> moves it to the editor.</td></tr><tr><td>“What has this customer contacted us about before?”</td><td>Looks up the contact and reads their earlier conversations.</td></tr><tr><td>“How many conversations did we get in each of the last six months?”</td><td>Queries the reports and answers with a table or a chart.</td></tr><tr><td>“Which agents got low ratings this month, and what went wrong?”</td><td>Matches satisfaction surveys with the conversations and sums up the reasons.</td></tr><tr><td>“Add labels to this week’s resolved conversations that have none”</td><td>Selects those conversations, proposes the labels and waits for your approval.</td></tr></tbody></table></div>
+  <h3 id="copilot-como">How it builds an answer</h3>
+  <p>Copilot works in steps: it picks a tool, reads what comes back and decides the next step. <b>Show steps</b> shows what it looked up. Its read tools:</p>
+  <ul>
+    <li><b>Conversations, messages and contacts:</b> search, read and filter, also across campaigns, macros, automation rules, SLAs, satisfaction surveys and reporting events.</li>
+    <li><b>Reports:</b> the same numbers you see in the Reports section.</li>
+    <li><b>Knowledge:</b> the assistant’s approved FAQs and your help center articles.</li>
+    <li><b>Account directory:</b> agents, inboxes, teams, labels and campaigns.</li>
+    <li><b>Linear:</b> searches issues when the integration is connected.</li>
+  </ul>
+  <p>It only sees what your role lets you see. Before it shows numbers and links it checks them against what it read: it does not make them up. It uses up to 20 model calls per request; on the last one it must answer with what it already found.</p>
+  <h3 id="copilot-asistente">Which assistant it uses</h3>
+  <p>Copilot answers with the FAQs and guidelines of one of your Major assistants. It picks one in this order:</p>
+  <ol class="steps">
+    <li><b>The chat’s</b><span>An earlier chat keeps the assistant it started with.</span></li>
+    <li><b>The agent’s pick</b><span>Chosen with <b>Select Assistant</b> in the panel.</span></li>
+    <li><b>The inbox’s</b><span>The assistant connected to the open conversation’s inbox.</span></li>
+    <li><b>The one in Settings</b><span>The <b>Default assistant</b> in Settings → Copilot.</span></li>
+    <li><b>The account’s first</b><span>When none of the above applies.</span></li>
+  </ol>
+</section>
+
+<section id="copilot-editor" data-group="Copilot">
+  <h2>Copilot in the editor</h2>
+  <p>The violet ✦ button in the reply editor opens the Copilot menu. The options depend on what is written:</p>
+  <figure><button data-z><img src="img/copilot-editor-menu.webp" alt="Copilot menu open in the reply editor" loading="lazy"></button><figcaption><b>Empty editor.</b> Suggest reply, Summarize and Ask Copilot.</figcaption></figure>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Option</th><th>When it shows</th><th>What it does</th></tr></thead>
+    <tbody><tr><td><b>Suggest reply</b></td><td>In Reply mode</td><td>Writes a reply to the customer in the editor.</td></tr><tr><td><b>Summarize</b></td><td>Always, inside a conversation</td><td>Summarizes the conversation.</td></tr><tr><td><b>Ask Copilot</b></td><td>Always</td><td>Opens the Copilot panel with your question.</td></tr><tr><td><b>Improve reply</b></td><td>With text written, in Reply mode</td><td>Rewrites your draft more clearly.</td></tr><tr><td><b>Improve selection</b></td><td>With text selected</td><td>Rewrites only the marked part.</td></tr><tr><td><b>Change tone</b></td><td>With text written</td><td>Professional, Casual, Straightforward, Confident or Friendly.</td></tr><tr><td><b>Fix spelling &amp; grammar</b></td><td>With text written</td><td>Fixes it without changing the meaning.</td></tr></tbody></table></div>
+  <h3 id="copilot-sugerencias">Suggested replies</h3>
+  <p>There are two ways to ask for a reply to the customer: <b>Suggest reply</b> in the editor menu, or <b>Suggest an answer</b> in the Copilot panel. The panel one works like Major:</p>
+  <ul>
+    <li>It uses the assistant’s approved FAQs, guidelines and tools, so it can check your system before answering.</li>
+    <li>It answers the customer’s latest public message. If the latest message is from your team, it suggests nothing.</li>
+    <li><b>Use this</b> copies the reply into the editor. It is never sent on its own: you review it, adjust it and send it.</li>
+  </ul>
+  <div class="call tip"><b>When it helps</b><p>In conversations Major handed off to your team: the suggestion already brings the data the assistant knows how to fetch, and the agent only adds what Major could not do.</p></div>
+</section>
+
+<section id="copilot-revisiones" data-group="Copilot">
+  <h2>Reviewing many conversations at once</h2>
+  <p>For questions about many conversations, Copilot does not read them one by one in the chat: it builds a selection and reviews it in the background. The panel shows “Reviewing conversations” and how many match.</p>
+  <ol class="flow"><li><b>Selects</b><span>Filters the records you asked for, up to 5,000 per selection.</span></li><li><b>Screens</b><span>If Super Admin set a screening model, a yes-or-no question first drops the ones that clearly do not apply.</span></li><li><b>Reviews</b><span>Reads each conversation with your question, up to 300 per request, and saves what it found in each one.</span></li><li><b>Answers</b><span>Gives you the summary. Follow-up questions are answered from what was saved, without reading everything again.</span></li></ol>
+  <ul>
+    <li>If conversations are left unreviewed, ask it to go on and it reviews the next 300 with the same criteria.</li>
+    <li>Conversations over 20 messages skip screening: the review model reads them directly.</li>
+    <li>You can close the panel while it reviews: the result stays in the chat.</li>
+  </ul>
+  <h3 id="copilot-ejemplo">An end-to-end example</h3>
+  <div class="convo">
+    <div class="convo-head"><span>Chat with Copilot</span><span>What Copilot is doing</span></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucy · supervisor</small>Review last week’s resolved conversations and tell me which ones ended with the customer upset about shipping delays.</div></div>
+      <div class="why"><b>Builds the selection.</b> Filters the conversations resolved in the last 7 days: 214. With a screening model, it first drops the ones not about shipping.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>I reviewed 214 conversations: 9 match. In 6 the order was going to Denver and took more than 5 days. Want me to add the <i>shipping-delay</i> label to them?</div></div>
+      <div class="why"><b>Reviews in the background.</b> Reads each conversation with Lucy’s question and saves what it found. The summary comes from those findings.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucy · supervisor</small>Yes, and leave a private note so Paul calls them.</div></div>
+      <div class="why"><b>Proposes, does not act.</b> Prepares two changes on the same 9 conversations and shows each one on a card.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Add <i>shipping-delay</i> to 9 conversations · Add this private note to 9 conversations: “Paul: call the customer about the shipping delay”.<br><small>Approve · Reject · Expires in 5:00</small></div></div>
+      <div class="why"><b>Waits for approval.</b> Each card says what it will do and on how many conversations. If nobody approves it within 5 minutes, it expires and nothing happens.</div></div>
+    <div class="turn c"><div class="say"><div class="bub"><small>Lucy · supervisor</small>Approves both cards.</div></div>
+      <div class="why"><b>Acts with Lucy’s permissions.</b> It only does what Lucy’s role allows, on the conversations she can see.</div></div>
+    <div class="turn m"><div class="say"><div class="bub"><small>Copilot</small>Done: label added and note left on the 9 conversations.</div></div>
+      <div class="why"><b>Charges what it used.</b> One turn per request from Lucy and one AI Action per reviewed conversation that left a finding.</div></div>
+  </div>
+  <h3 id="copilot-acciones">Actions with approval</h3>
+  <p>Copilot can make these changes, always on a card an agent approves or rejects:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>On</th><th>Actions</th></tr></thead>
+    <tbody><tr><td>Conversations</td><td>Add labels · assign or remove agent · assign or remove team · change status (reopen, resolve, pending, snooze) · priority · private note · send reply · custom attributes · participants · apply SLA · mute · unmute</td></tr><tr><td>Contacts</td><td>Add labels · attributes · block · unblock · contact note</td></tr></tbody></table></div>
+  <ul>
+    <li>The card shows the action, how many records it applies to and the first ones on the list. It expires after 5 minutes.</li>
+    <li>It can only do what the approving agent’s role allows.</li>
+    <li>If the review did not finish, the card says how many conversations were reviewed and the change applies only to those.</li>
+  </ul>
+  <div class="call warn"><b>Sending a reply cannot be undone</b><p>The send-reply card warns about it and shows the full text before you approve. Check the message and how many conversations it goes to.</p></div>
+</section>
+
+<section id="copilot-ajustes" data-group="Copilot">
+  <h2>Settings, billing and limits</h2>
+  <p>Admins set it up in <b>Settings → Copilot</b>, on two tabs:</p>
+  <div class="pair">
+    <figure><button data-z><img src="img/copilot-settings-general.webp" alt="Copilot settings, General tab" loading="lazy"></button><figcaption><b>General.</b> The conversations home bar and the default assistant.</figcaption></figure>
+    <figure><button data-z><img src="img/copilot-settings-tools.webp" alt="Copilot settings, Tools tab" loading="lazy"></button><figcaption><b>Tools.</b> The built-in ones and, coming soon, your own.</figcaption></figure>
+  </div>
+  <ul>
+    <li><b>Show Copilot on the conversations home screen:</b> off by default. Agents can always open Copilot from its button.</li>
+    <li><b>Default assistant:</b> the one new chats use when neither the agent nor the inbox sets another. The table shows how many approved FAQs each one has.</li>
+    <li><b>Built-in tools:</b> conversations, contacts and reports; help center articles; and the assistant’s FAQs. Each agent only sees what their role allows.</li>
+    <li><b>Add more:</b> tools from the catalog, an MCP server or a tool of your own. They are marked Coming soon.</li>
+    <li>Super Admin sets the model in <a href="#recursos-clientes">Customer features</a> (Copilot workflows) and the screening one in <a href="#recursos-internos">Internal features</a>.</li>
+  </ul>
+  <h3 id="copilot-no-hace">What it does not do</h3>
+  <ul>
+    <li>It does not answer how-to questions about the platform from the documentation: that is what Mega Assistant is for.</li>
+    <li>It does not see the plan, billing or account settings.</li>
+    <li>It changes nothing outside the actions in the table, and none without approval.</li>
+    <li>It does not make up numbers or links: if it did not find them, it says so.</li>
+    <li>It does not talk to customers. What it writes for them always goes through an agent.</li>
+  </ul>
+  <h3 id="copilot-cobro">How it is charged</h3>
+  <p>Copilot spends AI Actions like the rest of Major, by model and <a href="#costo-markup">charging mode</a>:</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Use</th><th>Charged as</th></tr></thead>
+    <tbody><tr><td>Each request in the chat</td><td>One reply of the Copilot model when the turn ends, however many steps it takes.</td></tr><tr><td>Conversation review</td><td>One reply of the review model per conversation that left a finding.</td></tr><tr><td>Review screening</td><td>One decision per screened conversation, only when there is a screening model.</td></tr><tr><td>Suggested reply in the panel</td><td>One reply per saved suggestion.</td></tr><tr><td>Editor options</td><td>One editor task per use.</td></tr></tbody></table></div>
+  <p>A request stopped before it ends is not charged. With no AI Actions left, Copilot says the account reached its limit.</p>
+  <h3 id="copilot-limites">Limits</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>What</th><th class="n">Value</th></tr></thead>
+    <tbody><tr><td>Model calls per request</td><td class="n">20</td></tr><tr><td>Records per selection</td><td class="n">5,000</td></tr><tr><td>Conversations reviewed per request</td><td class="n">300</td></tr><tr><td>Messages to go through screening</td><td class="n">up to 20</td></tr><tr><td>Approval card expiry</td><td class="n">5 min</td></tr></tbody></table></div>
 </section>
 
 <!-- ========== BEST PRACTICES ========== -->
@@ -2694,7 +3093,10 @@ dialog p{color:#e8ecee;text-align:center;font-size:14px;margin:8px 0 0}
       <tr><td>Risky action confirmation</td><td class="n">10 min</td></tr>
       <tr><td>Scheduled follow-up</td><td class="n">10 min to 7 days</td></tr>
       <tr><td>Resolution on inactivity</td><td class="n">5 min to 24 h</td></tr>
-      <tr><td>Copilot steps per request</td><td class="n">20</td></tr>
+      <tr><td>Copilot model calls per request</td><td class="n">20</td></tr>
+      <tr><td>Records per Copilot selection</td><td class="n">5,000</td></tr>
+      <tr><td>Conversations Copilot reviews per request</td><td class="n">300</td></tr>
+      <tr><td>Copilot action approval</td><td class="n">5 min</td></tr>
     </tbody></table></div>
 </section>
 
